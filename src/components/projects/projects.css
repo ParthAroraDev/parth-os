@@ -1,0 +1,171 @@
+.projects-bento-grid .project-card[hidden], dialog.modal-overlay:not([open]) { display: none; }
+.project-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
+}
+.project-preview:focus-visible { outline-offset: -4px; }
+.project-preview span {
+  position: absolute;
+  right: 1rem;
+  top: .85rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--border-subtle);
+  background: #070f20c9;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+.project-preview:hover span { color: var(--accent-cyan); border-color: currentColor; }
+.project-art svg { transition: transform .4s ease; }
+.project-thumbnail-area:focus-within svg, .project-thumbnail-area:hover svg { transform: scale(1.07); }
+.project-content-body { flex: 1; }
+.project-card-footer { margin-top: auto; }
+.project-sublink { display: inline-flex; align-items: center; min-height: 44px; }
+dialog.modal-overlay {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+dialog.modal-overlay::backdrop { background: #030712aa; }
+.modal-dialog { min-width: 0; scrollbar-color: #39446a #0a1122; }
+.modal-header { gap: .6rem; }
+.modal-title { line-height: 1.2; }
+.modal-header .modal-close-btn { font-size: 1.55rem; width: 44px; height: 44px; }
+.modal-desc, .modal-learnings-list { color: var(--text-secondary); line-height: 1.72; font-size: .93rem; }
+.modal-tech-tags { margin-block: 1rem 1.6rem; }
+.modal-learnings-list { padding-left: 1.2rem; margin: .75rem 0 1.5rem; }
+.modal-learnings-list li { margin-block: .45rem; }
+.modal-learnings-list li::marker { color: var(--accent-cyan); }
+.modal-learnings-list strong { color: white; }
+.modal-interactive-canvas-container {
+  background: radial-gradient(ellipse at top left,#12334b70,transparent 68%), #070c18;
+  color: var(--text-secondary);
+}
+.modal-interactive-canvas-container :is(button, input, select) {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  font: 600 .85rem var(--font-body);
+  color: var(--text-primary);
+  background: #151f36;
+  border: 1px solid #344565;
+  border-radius: .75rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.modal-interactive-canvas-container :is(button[aria-pressed="true"], .play) {
+  background: var(--accent-cyan);
+  color: #04101b;
+  border-color: transparent;
+}
+.modal-interactive-canvas-container button:disabled { opacity: .38; cursor: default; }
+.modal-interactive-canvas-container button:active { transform: scale(.97); }
+@media (hover: hover) {
+  .modal-interactive-canvas-container button:hover { border-color: var(--accent-cyan); }
+}
+.sim, .arcade { padding: clamp(.85rem, 3vw, 1.6rem); font-size: .9rem; }
+.sim-label, .scoreboard {
+  font: 500 .74rem/1.5 var(--font-mono);
+  color: var(--accent-cyan);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.sim h4 { font-size: 1.22rem; line-height: 1.25; }
+.sim p { margin-top: .55rem; }
+.choices, .servings, .arcade-controls, .direction-pad {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.choices, .servings { margin: .9rem 0 1.2rem; }
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .35rem;
+  margin-top: 1rem;
+  text-align: center;
+  font: .76rem var(--font-mono);
+  align-items: end;
+}
+.forecast strong { display: block; color: #e1faff; }
+.forecast span {
+  display: block;
+  width: min(100%, 3rem);
+  background: linear-gradient(var(--accent-cyan), #765aff88);
+  border-radius: .35rem .35rem 0 0;
+  margin: .45rem auto;
+  transition: height .28s ease;
+}
+.scaler select { display: block; width: 100%; margin-top: .6rem; text-overflow: ellipsis; }
+.servings label { margin-right: auto; }
+.servings input { width: 4.2rem; text-align: center; appearance: textfield; }
+.servings input::-webkit-inner-spin-button { appearance: none; }
+.servings button { min-width: 44px; }
+.scaler dl > div { display: flex; justify-content: space-between; gap: .5rem; padding: .65rem 0; border-bottom: 1px solid var(--border-subtle); }
+.scaler dd { color: #c4f6ff; font-family: var(--font-mono); white-space: nowrap; }
+.restaurants { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 11rem),1fr)); gap: .8rem; margin-bottom: 1rem; }
+.restaurants.list { grid-template-columns: 1fr; }
+.restaurant { background: #141c31; border: 1px solid var(--border-subtle); border-radius: .8rem; overflow: hidden; }
+.restaurant > span {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  background-image: repeating-radial-gradient(circle at 100% 100%,transparent 0 9px,#fff1 10px 11px);
+  color: white;
+  font: 600 1.2rem var(--font-display);
+}
+.restaurant > div { padding: .75rem; }
+.restaurant p { font-size: .8rem; margin: .15rem 0 0; }
+.list .restaurant { display: grid; grid-template-columns: 35% 1fr; align-items: center; }
+.list .restaurant > span { height: 100%; width: 100%; aspect-ratio: auto; font-size: 1rem; }
+.arcade { text-align: center; max-width: 36rem; margin-inline: auto; }
+.scoreboard { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
+.scoreboard span:nth-child(2) { color: var(--text-muted); }
+.scoreboard span:last-child { color: #c7acff; }
+.arcade canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 42dvh;
+  max-width: 61dvh;
+  margin-inline: auto;
+  touch-action: none;
+  user-select: none;
+  background: #030817;
+  outline: 1px solid #334766;
+  border-radius: .6rem;
+}
+.arcade-controls, .direction-pad { justify-content: center; margin-top: .8rem; }
+.direction-pad button { width: 3.2rem; height: 3rem; font-size: 1.3rem; touch-action: none; user-select: none; }
+#controls-help { font-size: .8rem; margin-top: .65rem; }
+@media (max-width: 540px) {
+  .modal-dialog { max-height: 95dvh; }
+  .modal-category-kicker { font-size: .62rem; }
+  .modal-interactive-canvas-container :is(select,input) { font-size: 1rem; }
+  .servings label { width: 100%; }
+  .forecast, .scoreboard { font-size: .67rem; letter-spacing: 0; }
+  .choices button, .arcade-controls button { flex: 1; }
+  .arcade-controls select { max-width: 100%; }
+  .direction-pad button { flex: 1; max-width: 5rem; min-width: 44px; }
+  .modal-header, .modal-body { padding: .85rem; }
+  .modal-interactive-canvas-container { margin-bottom: 1rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .modal-header { position: static; padding: .5rem 1rem; }
+  .arcade { display: grid; grid-template-columns: 55% 1fr; gap: .75rem; max-width: none; }
+  .arcade canvas { grid-row: 1 / span 3; max-height: none; max-width: none; }
+  .scoreboard, .arcade-controls, .direction-pad { margin: 0; }
+  #controls-help { grid-column: 1 / -1; }
+}

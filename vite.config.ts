@@ -1,22 +1,33 @@
-import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { heroSizes, imageSet, originals, widths } from './src/data/images.ts';
 
-export default defineConfig(() => {
-  return {
-    plugins: [react(), tailwindcss()],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
-});
+const base = '/parth-os/';
+
+// Produce responsive derivatives in dist only. The gallery uses the original JPEGs.
+const responsivePhotos: Plugin = {
+  name: 'responsive-photos',
+  apply: 'build',
+  async buildStart() {
+    const { default: sharp } = await import('sharp');
+    for (const [id, file] of Object.entries(originals)) {
+      const image = sharp('public/assets/aistudio/' + file).autoOrient();
+      for (const width of widths(id)) {
+        const source = await image.clone().resize({ width, withoutEnlargement: true })
+          .webp({ quality: 83 }).toBuffer();
+        this.emitFile({ type: 'asset', fileName: 'assets/photos/' + id + '-' + width + '.webp', source });
+      }
+    }
+  },
+  transformIndexHtml(_, { bundle }) {
+    const fonts = Object.keys(bundle ?? {}).filter(file => file.includes('-latin-wght-normal-') && file.endsWith('.woff2'));
+    return [{ tag: 'link', injectTo: 'head', attrs: {
+      rel: 'preload', as: 'image', type: 'image/webp', fetchpriority: 'high',
+      imagesrcset: imageSet('hero', base), imagesizes: heroSizes,
+    }}, ...fonts.map(file => ({ tag: 'link', injectTo: 'head' as const, attrs: {
+      rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: 'anonymous', href: base + file,
+    }}))];
+  },
+};
+
+export default defineConfig({ base, plugins: [react(), responsivePhotos] });

@@ -1,0 +1,25 @@
+/* First paint is independent of GSAP and WebGL loading. */
+@keyframes title-arrival {
+  from { clip-path: inset(0 0 100% 0); translate: 0 .24em; }
+  to { clip-path: inset(-10%); translate: 0 0; }
+}
+@keyframes copy-arrival {
+  from { opacity: 0; translate: 0 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] .hero-copy h1 {
+    animation: title-arrival .78s cubic-bezier(.18,.74,.22,1) backwards;
+  }
+  [data-intro] .hero-tagline, [data-intro] .hero-description {
+    animation: copy-arrival .6s .14s ease-out backwards;
+  }
+  [data-intro] .hero-description { animation-delay: .23s; }
+  @media (max-width: 800px), (pointer: coarse) {
+    [data-intro] .hero-copy h1 { animation: copy-arrival .42s ease-out backwards; }
+    [data-intro] .hero-tagline, [data-intro] .hero-description { animation-duration: .35s; }
+  }
+}
+.journey-timeline::before {
+  transform-origin: top;
+  transform: scaleY(var(--journey-progress, 1));
+}
