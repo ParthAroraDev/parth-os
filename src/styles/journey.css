@@ -204,6 +204,8 @@
 #photo-viewer::backdrop { background: #030611f5; }
 #photo-viewer img {
   display: block;
+  /* Keep the close button clear of navigation even before the JPEG loads. */
+  min-height: calc(44px + .6rem);
   max-width: 100%;
   max-height: 76dvh;
   margin: auto;

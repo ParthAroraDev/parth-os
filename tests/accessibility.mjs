@@ -73,7 +73,23 @@ await withPreview(async (browser, url) => {
     await page.keyboard.press('Escape');
     await page.waitForSelector('#project-modal',{state:'hidden'});
   }
+  const original = await page.waitForSelector('.photo-codex img');
+  const workshopURL = await original.evaluate(img => img.src);
+  let releasePhoto;
+  const pendingPhoto = new Promise(resolve => { releasePhoto = resolve; });
+  await page.route(workshopURL, async route => {
+    await pendingPhoto;
+    await route.continue();
+  }, { times: 1 });
   await page.locator('.photo-codex').click();
+  try {
+    const close = await page.locator('.photo-close').boundingBox();
+    const next = await page.getByRole('button', { name: 'Next photo' }).boundingBox();
+    assert(close.y + close.height <= next.y, 'Gallery controls overlap while loading');
+  } finally {
+    releasePhoto();
+  }
+  await page.locator('#photo-viewer img').evaluate(img => img.decode());
   await audit('gallery','#photo-viewer');
   await page.keyboard.press('Escape');
   await page.locator('.mobile-menu-toggle').click();
