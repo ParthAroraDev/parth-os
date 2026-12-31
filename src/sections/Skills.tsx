@@ -6,15 +6,15 @@ export default function Skills() {
             <div className="section-kicker">02. Tech stack</div>
             <h2 className="section-heading">What I’m learning.</h2>
             <p className="section-subtitle">
-              No fake 99% proficiency bars. Here is the actual toolkit I am actively using, learning, and experimenting with in my first year. Click any tool to see my journey with it.
+              These are the tools and skills I’m using in my first year. Select one to see what I’ve been working on.
             </p>
 
             <div className="tech-grid">
 
               <div className="tech-column">
                 <div className="tech-column-header">
-                  <div className="tech-category-title">Programming</div>
-                  <div className="tech-category-subtitle">Core Logic & Algorithms</div>
+                  <div className="tech-category-title">Programming & Web</div>
+                  <div className="tech-category-subtitle">Python and web basics</div>
                 </div>
                 <ul className="tech-items-list">
                   <li>
@@ -27,39 +27,12 @@ export default function Skills() {
                     </button>
                   </li>
                   <li>
-                    <button className="tech-item-btn" data-tech="cpp">
-                      <span className="tech-item-left">
-                        <span className="tech-icon-dot"></span>
-                        <span>C++</span>
-                      </span>
-                      <span className="tech-status-tag">DSA & STL</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="tech-column">
-                <div className="tech-column-header">
-                  <div className="tech-category-title">Web Development</div>
-                  <div className="tech-category-subtitle">Native Web Standards</div>
-                </div>
-                <ul className="tech-items-list">
-                  <li>
                     <button className="tech-item-btn" data-tech="htmlcss">
                       <span className="tech-item-left">
                         <span className="tech-icon-dot"></span>
                         <span>HTML5 & CSS3</span>
                       </span>
-                      <span className="tech-status-tag">Modern Grid/Flex</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button className="tech-item-btn" data-tech="javascript">
-                      <span className="tech-item-left">
-                        <span className="tech-icon-dot"></span>
-                        <span>JavaScript (ES6+)</span>
-                      </span>
-                      <span className="tech-status-tag">DOM & APIs</span>
+                      <span className="tech-status-tag">Grid & Flexbox</span>
                     </button>
                   </li>
                 </ul>
@@ -68,7 +41,7 @@ export default function Skills() {
               <div className="tech-column">
                 <div className="tech-column-header">
                   <div className="tech-category-title">Tools & Platforms</div>
-                  <div className="tech-category-subtitle">Workflow & Prototyping</div>
+                  <div className="tech-category-subtitle">Version control and prototypes</div>
                 </div>
                 <ul className="tech-items-list">
                   <li>
@@ -86,7 +59,7 @@ export default function Skills() {
                         <span className="tech-icon-dot"></span>
                         <span>Streamlit</span>
                       </span>
-                      <span className="tech-status-tag">Rapid Data UI</span>
+                      <span className="tech-status-tag">Data apps</span>
                     </button>
                   </li>
                 </ul>
@@ -94,19 +67,10 @@ export default function Skills() {
 
               <div className="tech-column">
                 <div className="tech-column-header">
-                  <div className="tech-category-title">Frontier Fields</div>
-                  <div className="tech-category-subtitle">Active Horizons</div>
+                  <div className="tech-category-title">Games & Creative Tech</div>
+                  <div className="tech-category-subtitle">Gameplay and visual experiments</div>
                 </div>
                 <ul className="tech-items-list">
-                  <li>
-                    <button className="tech-item-btn" data-tech="aiml">
-                      <span className="tech-item-left">
-                        <span className="tech-icon-dot"></span>
-                        <span>AI & LLM APIs</span>
-                      </span>
-                      <span className="tech-status-tag">Prompting & Integrations</span>
-                    </button>
-                  </li>
                   <li>
                     <button className="tech-item-btn" data-tech="gamedev">
                       <span className="tech-item-left">

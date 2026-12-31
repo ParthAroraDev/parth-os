@@ -1,3 +1,5 @@
+import { contactEmail } from '../data/contact';
+
 export default function Contact() {
   return (
     <>
@@ -50,7 +52,7 @@ export default function Contact() {
                       </span>
                       <span className="channel-text-group">
                         <span className="channel-name">Direct Email</span>
-                        <span className="channel-val font-mono">partharora.techie@gmail.com</span>
+                        <span className="channel-val font-mono">{contactEmail}</span>
                       </span>
                     </span>
                     <span className="channel-action-hint" style={{ color: "#38ef7d" }}>1-Click Copy</span>

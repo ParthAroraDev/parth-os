@@ -26,7 +26,7 @@ export function JourneyPhoto({ id }: { id: PhotoId }) {
       aria-label={'View full photo · ' + photo.title} aria-haspopup="dialog">
       {nearby && <img src={source(id)} alt={photo.alt} width={photo.width} height={photo.height}
         srcSet={import.meta.env.PROD ? imageSet(id, import.meta.env.BASE_URL) : undefined}
-        sizes={id === 'google' ? '(max-width: 1024px) 92vw, 520px' : '(max-width: 620px) 78vw, 380px'}
+        sizes="auto, (max-width: 940px) 86vw, 680px"
         loading="lazy" decoding="async" />}
       <span className="expand-photo" aria-hidden="true">
         <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none">

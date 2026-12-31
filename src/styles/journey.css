@@ -92,6 +92,39 @@
   letter-spacing: -.03em;
 }
 .log-panel p { color: var(--text-secondary); font-size: .97rem; line-height: 1.75; }
+.log-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .9rem;
+  margin-top: 1.5rem;
+}
+.log-images .journey-photo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0;
+}
+.log-images .journey-photo img {
+  position: static;
+  grid-column: 1 / -1;
+  height: auto;
+  object-fit: contain;
+}
+.log-images .photo-caption {
+  position: static;
+  grid-area: 2 / 1;
+  background: none;
+  padding: .75rem 0 .75rem 1rem;
+  font-size: .95rem;
+}
+.log-images .expand-photo {
+  position: static;
+  grid-area: 2 / 2;
+  margin: .4rem .7rem;
+  color: var(--accent-cyan);
+}
+.log-images .journey-photo:hover img { transform: none; }
+.log-images .journey-photo:hover { border-color: var(--accent-cyan); }
 .visit-photos {
   margin-top: 1.5rem;
   display: grid;

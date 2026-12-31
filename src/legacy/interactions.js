@@ -1,3 +1,5 @@
+import { contactEmail } from '../data/contact.ts';
+
 // Temporary bridge while the original widgets migrate to React.
 export function mountInteractions() {
   const controller = new AbortController();
@@ -106,23 +108,11 @@ export function mountInteractions() {
       desc: 'My primary language for rapid prototyping, computational logic, game development experiments with Pygame, and hackathon prototypes like AVANI with Streamlit and Gemini API.',
       quote: '"Building logic and scripts that turn complex ideas into accessible prototypes."'
     },
-    cpp: {
-      title: 'C++ & Problem Solving',
-      status: 'Core Academic & DSA Track',
-      desc: 'Focusing on standard template library (STL), algorithmic thinking, memory concepts, and time/space complexity optimization as part of my 1st-year computer science coursework.',
-      quote: '"Learning how computing actually works at the memory and performance level."'
-    },
     htmlcss: {
       title: 'Modern HTML5 & CSS3',
       status: 'Semantic Layout & Design Craft',
       desc: 'Building responsive interfaces from the ground up without heavy bloated frameworks. Mastering flexbox, CSS grid, custom animations, accessible markup, and clean design systems.',
       quote: '"Design is not just how it looks, but how cleanly it translates into structural code."'
-    },
-    javascript: {
-      title: 'Vanilla JavaScript (ES6+)',
-      status: 'DOM Mastery & Browser APIs',
-      desc: 'Writing clean, asynchronous JavaScript. Exploring the Canvas API, Web Audio API, event loops, local state management, and real client-side interactions.',
-      quote: '"Mastering the native platform before reaching for external dependencies."'
     },
     git: {
       title: 'Git & GitHub',
@@ -135,12 +125,6 @@ export function mountInteractions() {
       status: 'Rapid Data & AI Prototyping',
       desc: 'Utilized in the AVANI Smart India Hackathon weather project to deploy data-driven interfaces and conversational models quickly in pure Python.',
       quote: '"Connecting backend Python logic to usable web dashboards in record time."'
-    },
-    aiml: {
-      title: 'Artificial Intelligence & LLMs',
-      status: 'Prompt Engineering & API Exploration',
-      desc: 'Experimenting with modern LLM APIs (like Google Gemini) and open weather models. Exploring how conversational interfaces can simplify complex multi-source data.',
-      quote: '"Excited to explore how intelligent systems can augment human decision-making."'
     },
     gamedev: {
       title: 'Game Development (Pygame)',
@@ -202,16 +186,15 @@ export function mountInteractions() {
   function initContactActions() {
     const copyBtn = document.getElementById('copy-email-btn');
     const toast = document.getElementById('copy-toast');
-    const emailVal = 'partharora.techie@gmail.com';
 
     if (copyBtn && toast) {
       let timeout;
       listen(copyBtn, 'click', async () => {
         try {
-          await navigator.clipboard.writeText(emailVal);
-          toast.textContent = 'Copied ' + emailVal;
+          await navigator.clipboard.writeText(contactEmail);
+          toast.textContent = 'Copied ' + contactEmail;
         } catch {
-          toast.textContent = 'Copy manually: ' + emailVal;
+          toast.textContent = 'Copy manually: ' + contactEmail;
         }
         toast.classList.add('show');
         clearTimeout(timeout);
@@ -230,7 +213,7 @@ export function mountInteractions() {
         const message = document.getElementById('sender-msg').value.trim();
 
         const bodyText = `Hi Parth,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(name)} (${encodeURIComponent(senderEmail)})`;
-        const mailtoUrl = `mailto:${emailVal}?subject=${encodeURIComponent(topic)}&body=${bodyText}`;
+        const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(topic)}&body=${bodyText}`;
 
         window.location.href = mailtoUrl;
 

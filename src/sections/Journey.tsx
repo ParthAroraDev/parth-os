@@ -11,7 +11,9 @@ function ChapterIndex() {
     let frame = 0;
     function update() {
       frame = 0;
-      const next = chapters.findIndex(el => el.getBoundingClientRect().top > innerHeight * .48);
+      // Keep the linked chapter active even when several short entries fit onscreen.
+      const readingLine = Math.min(innerHeight * .32, 220);
+      const next = chapters.findIndex(el => el.getBoundingClientRect().top > readingLine);
       setCurrent(next < 0 ? chapters.length - 1 : Math.max(0, next - 1));
     }
     function schedule() {
@@ -55,7 +57,7 @@ export default function Journey() {
       <div className="container journey-layout">
         <ChapterIndex />
         <ol className="journey-timeline">
-          {milestones.map(({id, title, chapter, text}, i) => (
+          {milestones.map(({id, title, chapter, text, images}, i) => (
             <li key={id} id={id} className="timeline-entry" tabIndex={-1}>
               <span className="timeline-node" aria-hidden="true" />
               <article className={id === 'build-with-codex' ? 'log-panel workshop-card' : 'log-panel'}>
@@ -69,6 +71,9 @@ export default function Journey() {
                     </div>
                   )}
                 </div>
+                {images && <div className="log-images">
+                  {images.map(image => <JourneyPhoto key={image} id={image} />)}
+                </div>}
                 {id === 'visits' && <div className="visit-photos">
                   <JourneyPhoto id="campus" />
                   <JourneyPhoto id="paytm" />
